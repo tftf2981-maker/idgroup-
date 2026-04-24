@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>الهوية الأمنية | ce.y6</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: radial-gradient(circle at 20% 30%, #0a0505, #000000);
+    font-family: 'Cairo', sans-serif;
+    padding: 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .app-container {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: rgba(42, 13, 13, 0.95);
+    backdrop-filter: blur(2px);
+    padding: 1.8rem;
+    border-radius: 2rem;
+    box-shadow: 0 25px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 50, 50, 0.2);
+  }
+
+  .form-card h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    color: #ff5c5c;
+    margin-bottom: 1.5rem;
+    border-right: 4px solid #ff1a1a;
+    padding-right: 1rem;
+    width: fit-content;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .input-group {
+    margin-bottom: 1.3rem;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #ff9e9e;
+    margin-bottom: 0.3rem;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 1.2rem;
+    border: none;
+    background: #5a1a1a;
+    color: #fff5f0;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  input:focus, textarea:focus {
+    background: #6e2020;
+    box-shadow: 0 0 0 2px #ff4d4d;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .generate-btn {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 0.8rem;
+    background: linear-gradient(95deg, #b30000, #dd1a1a);
+    border: none;
+    border-radius: 2.5rem;
+    font-weight: 800;
+    font-size: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 8px 18px rgba(179, 0, 0, 0.4);
+  }
+
+  .generate-btn:hover {
+    background: linear-gradient(95deg, #cc0000, #ff3333);
+    transform: scale(1.01);
+  }
+
+  .security-card {
+    display: none;
+    margin-top: 2rem;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    animation: cardGlow 0.4s ease-out;
+    box-shadow: 0 20px 35px -10px black, 0 0 0 2px rgba(0,0,0,0.3);
+  }
+
+  @keyframes cardGlow {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+    border-bottom: 2px dashed rgba(255,255,255,0.4);
+    padding-bottom: 0.5rem;
+  }
+
+  .card-header span {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    letter-spacing: 1px;
+  }
+
+  .card-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .photo-area {
+    flex-shrink: 0;
+  }
+
+  .photo-box {
+    width: 120px;
+    height: 120px;
+    border-radius: 20px;
+    border: 3px solid rgba(255,255,240,0.7);
+    background: rgba(0,0,0,0.2);
+    overflow: hidden;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.5);
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .info-area {
+    flex: 2;
+    min-width: 180px;
+  }
+
+  .info-area h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 0.2rem;
+    word-break: break-word;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .username-badge {
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: rgba(0,0,0,0.25);
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 40px;
+    margin-bottom: 0.6rem;
+    color: #f5f0e0;
+  }
+
+  .bio-text {
+    background: rgba(0,0,0,0.2);
+    padding: 0.5rem 0.8rem;
+    border-radius: 1rem;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.85rem;
+    color: #faf0e6;
+    border-right: 3px solid rgba(255,215,150,0.9);
+    max-width: 100%;
+  }
+
+  .badges-area {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 170px;
+  }
+
+  .trait-card {
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
+    border-radius: 1.2rem;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    border-right: 3px solid rgba(255,215,0,0.8);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .rank-card {
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(2px);
+    border-radius: 1.2rem;
+    padding: 0.6rem 1rem;
+    text-align: center;
+    border-right: 3px solid #ffd966;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .badge-label {
+    font-size: 0.7rem;
+    color: rgba(255,250,210,0.9);
+    letter-spacing: 1px;
+    display: block;
+  }
+
+  .badge-value {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #ffffff;
+    margin-top: 5px;
+    text-shadow: 0 1px 1px black;
+  }
+
+  /* توقيع ce.y6 الناعم المدمج بالخلفية (خارج البطاقة) */
+  .ce-signature {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    color: rgba(120, 120, 120, 0.4);
+    font-weight: 400;
+    font-family: 'Cairo', monospace;
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 650px) {
+    body { padding: 1rem; }
+    .card-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .photo-area {
+      display: flex;
+      justify-content: center;
+    }
+    .badges-area {
+      flex-direction: row;
+      justify-content: space-around;
+    }
+    .trait-card, .rank-card {
+      flex: 1;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <div id="formSection" class="form-card">
+    <h2>🛡️ إنشاء الهوية</h2>
+    <div class="input-group">
+      <label>📛 الاسم الكامل</label>
+      <input type="text" id="fullNameInput" placeholder="مثال: عبدالله السيف" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>🔖 اسم المستخدم</label>
+      <input type="text" id="usernameInput" placeholder="abdullah_s" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>📝 النبذة</label>
+      <textarea id="bioInput" placeholder="نبذة عن الشخص..."></textarea>
+    </div>
+    <div class="input-group">
+      <label>🖼️ صورة الهوية</label>
+      <input type="file" id="photoUpload" accept="image/*">
+    </div>
+    <button class="generate-btn" id="createBtn">⚡ إصدار البطاقة ⚡</button>
+  </div>
+
+  <div id="identityCard" class="security-card">
+    <div class="card-header">
+      <span>◈ بطاقة عضوية القروب ◈</span>
+    </div>
+    <div class="card-row">
+      <div class="photo-area">
+        <div class="photo-box">
+          <img id="cardImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23331111'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23dd8888' font-size='12'%3Eصورة%3C/text%3E%3C/svg%3E" alt="صورة">
+        </div>
+      </div>
+      <div class="info-area">
+        <h2 id="displayName">——</h2>
+        <div class="username-badge" id="displayUsername">@——</div>
+        <div class="bio-text" id="displayBio">لا توجد نبذة</div>
+      </div>
+      <div class="badges-area">
+        <div class="trait-card" id="traitCard">
+          <span class="badge-label" id="traitLabel">⚠️ سلبياته</span>
+          <div class="badge-value" id="traitValue">——</div>
+        </div>
+        <div class="rank-card">
+          <span class="badge-label">🏷️ تصنيف العضو</span>
+          <div class="badge-value" id="rankValue">——</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- التوقيع الناعم خارج البطاقة -->
+  <div class="ce-signature">
+    @ce.y6
+  </div>
+</div>
+
+<script>
+  (function() {
+    // السلبيات الكاملة
+    const negativesList = [
+      "عنصري", "يدور حبايب", "محاولة لسرقة الادمن", "يسمع اغاني",
+      "عنصري تجاه العرق الأبيض", "ذبة خايسة", "يسولف كثير",
+      "درامي زيادة", "يحب يكون الصح دايم", "يبالغ بالأشياء",
+      "يعيش جوه لحاله", "ما يرد بسرعة", "نشبة", "فضولي", "كتوم",
+      "درامي", "يحب نفسه", "غثيث درجة أولى", "يخرب الجو وهو ساكت",
+      "كلامه أطول من اللازم وما له داعي"
+    ];
+
+    // المميزات
+    const positivesList = [
+      "يخلي القروب حي سوالفه خفيفة", "ما يزعل بسرعة", "يسوي جو",
+      "يخرب الصمت", "يرد بسرعة", "ما يعرف يكون رسمي",
+      "كل شي عنده مزح", "سريع الردود", "يرد بكلمة ويقفل الموضوع", "كتكوت"
+    ];
+
+    // تصنيفات العضو
+    const ranksList = [
+      "مهرج القروب", "مُدّعي الثقافة والعلم", "مؤسس سوء الظن", "محد يبيه",
+      "مسحوبن عليه", "ثقيل دم", "اكثر واحد يسلك", "شاعر", "صريع الهوى",
+      "مسكين", "خليها على الله", "مسوي محنك وهو خرطي", "تافه", "اسوء واحد بالقروب",
+      "الأفضل", "كيوت نمنم", "يع", "مايعرف يسولف", "البطل 🏆", "تاج راسهم", "أحبك", "كتكوت"
+    ];
+
+    // الألوان العشوائية
+    const colorSchemes = [
+      { gradient1: "#2E2528", gradient2: "#5E4E53", borderAccent: "#BDA0A8", textLight: true },
+      { gradient1: "#8F3D5A", gradient2: "#E87BA0", borderAccent: "#FFC0D0", textLight: true },
+      { gradient1: "#6E95A3", gradient2: "#B2DAEA", borderAccent: "#FFFFFF", textLight: false },
+      { gradient1: "#D68A9E", gradient2: "#FFCCDA", borderAccent: "#FFFFFF", textLight: false },
+      { gradient1: "#913F0E", gradient2: "#E57A2E", borderAccent: "#FFCBA4", textLight: true },
+      { gradient1: "#1F5F5A", gradient2: "#4AA39C", borderAccent: "#B3E4DF", textLight: true },
+      { gradient1: "#2A0F4F", gradient2: "#6332A8", borderAccent: "#C299FF", textLight: true }
+    ];
+
+    const formSection = document.getElementById('formSection');
+    const identityCardDiv = document.getElementById('identityCard');
+    const createButton = document.getElementById('createBtn');
+    const fullNameInput = document.getElementById('fullNameInput');
+    const usernameInput = document.getElementById('usernameInput');
+    const bioInput = document.getElementById('bioInput');
+    const photoUpload = document.getElementById('photoUpload');
+    const displayNameSpan = document.getElementById('displayName');
+    const displayUsernameSpan = document.getElementById('displayUsername');
+    const displayBioSpan = document.getElementById('displayBio');
+    const cardImage = document.getElementById('cardImage');
+    const traitLabelSpan = document.getElementById('traitLabel');
+    const traitValueSpan = document.getElementById('traitValue');
+    const rankValueSpan = document.getElementById('rankValue');
+
+    let currentImgUrl = null;
+
+    function revokeImageIfNeeded() {
+      if (currentImgUrl) {
+        URL.revokeObjectURL(currentImgUrl);
+        currentImgUrl = null;
+      }
+    }
+
+    function randomFromArray(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function applyRandomColorScheme() {
+      const scheme = randomFromArray(colorSchemes);
+      const { gradient1, gradient2, borderAccent, textLight } = scheme;
+      identityCardDiv.style.background = `linear-gradient(145deg, ${gradient1} 0%, ${gradient2} 100%)`;
+      identityCardDiv.style.border = `1px solid ${borderAccent}`;
+      
+      const headerSpan = identityCardDiv.querySelector('.card-header span');
+      const nameElem = document.getElementById('displayName');
+      const usernameElem = document.querySelector('#displayUsername');
+      const bioElem = document.querySelector('#displayBio');
+      
+      if (textLight) {
+        if (headerSpan) headerSpan.style.color = '#FFF9F0';
+        if (nameElem) nameElem.style.color = '#FFFFFF';
+        if (usernameElem) usernameElem.style.color = '#FFEEDD';
+        if (bioElem) bioElem.style.color = '#FFF0E6';
+      } else {
+        if (headerSpan) headerSpan.style.color = '#2C1A1A';
+        if (nameElem) nameElem.style.color = '#1F0C0C';
+        if (usernameElem) usernameElem.style.color = '#3A2020';
+        if (bioElem) bioElem.style.color = '#2E1A1A';
+      }
+      
+      const traitDiv = document.querySelector('.trait-card');
+      const rankDiv = document.querySelector('.rank-card');
+      if (traitDiv) traitDiv.style.borderRightColor = borderAccent;
+      if (rankDiv) rankDiv.style.borderRightColor = '#FFD966';
+    }
+
+    function buildCard() {
+      let fullName = fullNameInput.value.trim();
+      let rawUsername = usernameInput.value.trim();
+      let bio = bioInput.value.trim();
+
+      if (fullName === "") fullName = "مجهول الهوية";
+      if (rawUsername === "") rawUsername = "غير_معرف";
+      let cleanUsername = rawUsername.replace(/[^\w\u0600-\u06FF\-\.]/g, '');
+      if (cleanUsername === "") cleanUsername = "مستخدم";
+
+      let finalBio = bio === "" ? "لا توجد معلومات إضافية" : bio;
+
+      displayNameSpan.textContent = fullName;
+      displayUsernameSpan.textContent = "@" + cleanUsername;
+      displayBioSpan.textContent = finalBio;
+
+      const file = photoUpload.files[0];
+      revokeImageIfNeeded();
+      if (file && file.type.startsWith('image/')) {
+        const objectUrl = URL.createObjectURL(file);
+        cardImage.src = objectUrl;
+        currentImgUrl = objectUrl;
+      } else {
+        cardImage.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23441111'/%3E%3Ccircle cx='50' cy='45' r='22' fill='%23662c2c'/%3E%3Cpath d='M30 75 L70 75 L65 60 L35 60 Z' fill='%23552222'/%3E%3Ctext x='50%25' y='85%25' fill='%23ffaaaa' font-size='9' text-anchor='middle'%3Eأمني%3C/text%3E%3C/svg%3E";
+        if (currentImgUrl) {
+          URL.revokeObjectURL(currentImgUrl);
+          currentImgUrl = null;
+        }
+      }
+
+      const isNegative = Math.random() < 0.5;
+      if (isNegative) {
+        traitLabelSpan.textContent = "⚠️ سلبياته";
+        traitValueSpan.textContent = randomFromArray(negativesList);
+      } else {
+        traitLabelSpan.textContent = "✨ مميزاته";
+        traitValueSpan.textContent = randomFromArray(positivesList);
+      }
+
+      rankValueSpan.textContent = randomFromArray(ranksList);
+      applyRandomColorScheme();
+    }
+
+    function showCard() {
+      buildCard();
+      formSection.style.display = 'none';
+      identityCardDiv.style.display = 'block';
+      identityCardDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      identityCardDiv.style.animation = 'none';
+      identityCardDiv.offsetHeight;
+      identityCardDiv.style.animation = 'cardGlow 0.4s ease-out';
+    }
+
+    createButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      showCard();
+    });
+
+    const inputs = [fullNameInput, usernameInput, bioInput];
+    inputs.forEach(inp => {
+      inp.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          createButton.click();
+        }
+      });
+    });
+
+    identityCardDiv.style.display = 'none';
+    formSection.style.display = 'block';
+
+    window.addEventListener('beforeunload', () => {
+      if (currentImgUrl) URL.revokeObjectURL(currentImgUrl);
+    });
+  })();
+</script>
+</body>
+</html>
